@@ -1,3 +1,527 @@
-git remote add origin https://github.com/ailanesmarinho-arch/RECUPERA-O-CPM-2026.git
-git branch -M main
-git push -u origin main
+html_content = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conteúdos de Recuperação Final 2026 - CPM Professor Carlos Rosa</title>
+    <style>
+        :root {
+            --primary: #0f2c59;
+            --secondary: #1e4d92;
+            --accent: #d4af37;
+            --bg: #f4f6f9;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            font-size: 19px;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 2.2rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--muted);
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb button {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1.05rem;
+            text-decoration: underline;
+        }
+
+        .breadcrumb button:hover {
+            color: var(--primary);
+        }
+
+        .section-title {
+            font-size: 1.45rem;
+            color: var(--primary);
+            margin-bottom: 1.15rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.15rem;
+        }
+
+        .card-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-left: 6px solid var(--secondary);
+            border-radius: 8px;
+            padding: 1.4rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+            border-left-color: var(--accent);
+        }
+
+        .card-btn h3 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .card-btn span {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .content-box {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .content-header {
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 1rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .content-header h2 {
+            color: var(--primary);
+            font-size: 1.55rem;
+        }
+
+        .content-block {
+            margin-bottom: 1.6rem;
+            padding: 1.2rem;
+            background: #f9fafb;
+            border-radius: 6px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .content-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .meta-info {
+            font-size: 1rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 0.85rem;
+        }
+
+        .content-body h4 {
+            color: var(--text);
+            margin: 0.85rem 0 0.45rem 0;
+            font-size: 1.15rem;
+        }
+
+        .content-body ul {
+            margin-left: 1.5rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .content-body li {
+            margin-bottom: 0.45rem;
+            font-size: 1.05rem;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 1.6rem;
+            padding: 0.75rem 1.4rem;
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .btn-back:hover {
+            background-color: var(--secondary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>COLÉGIO DA POLÍCIA MILITAR PROFESSOR CARLOS ROSA</h1>
+    <p>Conteúdos para Estudo • Recuperação Final 2026</p>
+</header>
+
+<div class="container">
+    <nav class="breadcrumb" id="breadcrumb"></nav>
+    <main id="app"></main>
+</div>
+
+<footer>
+    Organizado em ordem alfanumérica por Série e Componente Curricular.
+</footer>
+
+<script>
+    const dadosEscolares = [
+        {
+            serie: "1º Ano (Ensino Médio)",
+            disciplinas: [
+                {
+                    nome: "Arte",
+                    blocos: [
+                        {
+                            turmas: "1º A, B, C, D, E, F",
+                            professores: "Ana Claudia de Souza Oliveira Silva, Andréa Torres, Bruna Nascimento",
+                            topicos: [
+                                "Corpo, representação e representatividade (Livro - páginas 64 a 68)",
+                                "Cyberbullying (Livro - página 69)",
+                                "A beleza clássica (Livro - páginas 70 e 71)",
+                                "Vivenciando o corpo no teatro e na dança (Livro - páginas 82 e 83)",
+                                "Capacitismo (Livro - página 84)",
+                                "O ofício de atuar (Livro - páginas 85 a 88)",
+                                "A biomecânica teatral de Meyerhold (Livro - páginas 89 e 90)",
+                                "No teatro e na dança também se pesquisa (Livro - página 91)"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    nome: "Biologia",
+                    blocos: [
+                        {
+                            turmas: "1º A, B, C, D, E, F",
+                            professores: "Tatiana",
+                            topicos: [
+                                "Vírus",
+                                "Bactérias",
+                                "Membrana plasmática e tipos de transporte (Passivo e ativo)",
+                                "Endocitose e exocitose"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    nome: "Etnomatemática",
+                    blocos: [
+                        {
+                            turmas: "1º B, C, D, E, F",
+                            professores: "Juglielma Almeida",
+                            topicos: [
+                                "Matemática na cultura africana (I Unidade)",
+                                "Matemática na cultura indígena (II Unidade)",
+                                "Matemática no cotidiano e nas comunidades locais (III Unidade)"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    nome: "Filosofia",
+                    blocos: [
+                        {
+                            turmas: "1º Ano",
+                            professores: "Joany",
+                            topicos: [
+                                "A natureza na antiguidade",
+                                "Críticas à dominação da natureza",
+                                "Sócrates",
+                                "Platão",
+                                "Filosofia Helenística"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    nome: "Física",
+                    blocos: [
+                        {
+                            turmas: "1º A, B, C, D, E, F",
+                            professores: "Welington e José Carlos",
+                            topicos: [
+                                "Movimento uniforme variado",
+                                "Queda livre (lançamento vertical para cima e para baixo)",
+                                "Leis de Newton (1ª Lei, 2ª Lei e 3ª Lei de Newton)"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    nome: "Geografia",
+                    blocos: [
+                        {
+                            turmas: "1º Ano (A ao E)",
+                            professores: "Jeferson",
+                            topicos: [
+                                "Projeções cartográficas",
+                                "Coordenadas geográficas",
+                                "Antropoceno e emergência ambiental",
+                                "Desenvolvimento sustentável",
+                                "EUA: expansão territorial e doutrinas",
+                                "Redes geográficas"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    nome: "História",
+                    blocos: [
+                        {
+                            turmas: "1º Ano",
+                            professores: "Rosana Santana e Analice Teotone",
+                            subdivisoes: [
+                                {
+                                    titulo: "Obra 1: Transformações da Natureza e impactos socioambientais (Cap. 2)",
+                                    itens: [
+                                        "A construção do conhecimento Histórico",
+                                        "África, berço da humanidade (Egito e Kush)",
+                                        "Os diferentes momentos da História pré-escrita",
+                                        "As civilizações fluviais do Crescente Fértil",
+                                        "O ser humano na América",
+                                        "As sociedades hierarquizadas na Mesoamérica e nos Andes",
+                                        "Os habitantes do território que se tornou o Brasil"
+                                    ]
+                                },
+                                {
+                                    titulo: "Obra 2: Dinâmicas e Fluxos (Cap. 1 - Rotas Comerciais e Intercâmbios Culturais)",
+                                    itens: [
+                                        "O mundo Mediterrâneo (fenícios, gregos, romanos)",
+                                        "Império Bizantino",
+                                        "Da formação do Islã ao comércio transaariano",
+                                        "Idade Média e sociedade feudal",
+                                        "Reconquista da Península Ibérica",
+                                        "Europa: das Cruzadas ao renascimento cultural e urbano",
+                                        "Formação dos Estados Nacionais europeus",
+                                        "A circulação de ideias e a independência das colônias na América"
+                                    ]
+                                },
+                                {
+                                    titulo: "Obra 2: Dinâmicas e Fluxos (Cap. 3 - Circulação de pessoas, mercadorias e ideias)",
+                                    itens: [
+                                        "Mercantilismo e colonização",
+                                        "A expansão marítima europeia e a configuração do espaço atlântico",
+                                        "O tráfico transatlântico de escravizados"
+                                    ]
+                                },
+                                {
+                                    titulo: "Obra 1: Atividades Econômicas e Impactos Socioambientais no Brasil (Cap. 3)",
+                                    itens: [
+                                        "Os portugueses e a economia agroexportadora no período colonial",
+                                        "Entre o Império e a República: café e outras atividades econômicas"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    nome: "Matemática",
+                    blocos: [
+                        {
+                            turmas: "1º Ano",
+                            professores: "Nivaldo Pimenta",
+                            subdivisoes: [
+                                {
+                                    titulo: "Unidade 1 - Função do 1º Grau",
+                                    itens: ["Cálculo do domínio e imagem", "Gráficos", "Estudo do sinal da função"]
+                                },
+                                {
+                                    titulo: "Unidade 2 - Função do Segundo Grau",
+                                    itens: ["Cálculo do domínio e imagem", "Gráficos", "Estudo do sinal da função"]
+                                },
+                                {
+                                    titulo: "Unidade 3 - Função Modular",
+                                    itens: ["Gráficos", "Equação", "Inequação"]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    nome: "Química",
+                    blocos: [
+                        {
+                            turmas: "1º A, B, C, D, E, F",
+                            professores: "Genaldo",
+                            subdivisoes: [
+                                {
+                                    titulo: "I Unidade",
+                                    itens: [
+                                        "Constituição da matéria; substância pura e mistura",
+                                        "Fenômenos: físicos e químicos",
+                                        "Estudo do átomo: modelos atômicos e cálculo de A, Z e N nos átomos e íons"
+                                    ]
+                                },
+                                {
+                                    titulo: "II Unidade",
+                                    itens: [
+                                        "Distribuições eletrônicas (diagrama de Pauling)",
+                                        "Tabela periódica",
+                                        "Propriedades periódicas"
+                                    ]
+                                },
+                                {
+                                    titulo: "III Unidade",
+                                    itens: [
+                                        "Ligações químicas: iônica, covalente e metálica",
+                                        "Geometria molecular",
+                                        "Interações intermoleculares"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    nome: "Sociologia",
+                    blocos: [
+                        {
+                            turmas: "1º (A ao F)",
+                            professores: "Eliete e Talia",
+                            topicos: [
+                                "Sociedade de Produção (Karl Marx)",
+                                "Sociedade de Consumo (Zygmunt Bauman)",
+                                "Família na perspectiva sociológica",
+                                "Concepções sociológicas de trabalho"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            serie: "2º Ano (Ensino Médio)",
+            disciplinas: [
+                {
+                    nome: "Biologia",
+                    blocos: [
+                        {
+                            turmas: "2º Ano",
+                            professores: "Daniela Souza",
+                            subdivisoes: [
+                                {
+                                    titulo: "Sistemas do corpo humano",
+                                    itens: [
+                                        "Sistema digestório",
+                                        "Sistema circulatório",
+                                        "Sistema respiratório",
+                                        "Sistema nervoso",
+                                        "Sistema endócrino",
+                                        "Sistema reprodutor"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    nome: "Educação Ambiental",
+                    blocos: [
+                        {
+                            turmas: "2º Ano",
+                            professores: "Daniela Souza",
+                            topicos: [
+                                "Sustentabilidade e desenvolvimento sustentável",
+                                "Consumo consciente e consumismo",
+                                "Mudanças climáticas e os impactos ambientais",
+                                "Racismo e Justiça ambiental"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    nome: "Educação Digital e Midiática",
+                    blocos: [
+                        {
+                            turmas: "2º (A ao E)",
+                            professores: "Talia",
+                            topicos: [
+                                "Lei Geral de Proteção de Dados - LGPD",
+                                "Teoria do ator social (Erving Goffman)",
+                                "Ética e uso da IA",
+                                "Cultura na era digital"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    nome: "Etnomatemática",
+                    blocos: [
+                        {
+                            turmas: "2º A, B, C, D, E, F",
+                            professores: "Juglielma Almeida / Selma",
+                            topicos: [
+                                "Sistema de Numeração Decimal",
+                                "Sistemas de Numeração mais usados em eletrônica: Sistema Binário, Sistema Hexadecimal, Sistema Octal",
+                                "Número, Numeral, Algarismo, Dígito, Código, Caracteres"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    nome: "Física",
+                    blocos: [
+                        {
+                            turmas: "2º Ano A, B, C, D e E",
+             
